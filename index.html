@@ -1,0 +1,837 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+
+  <title>LITEC | Grupo de Pesquisa</title>
+  <meta name="description" content="LITEC — Grupo de Pesquisa. Ciência, tecnologia, inovação e conhecimento.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --bg2: #0d1525;
+      --card: #111d30;
+      --blue: #3987ff;
+      --cyan: #39d5e8;
+      --text: #f2f6ff;
+      --muted: #9aa9bd;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(8,13,24,.83);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-button {
+      padding: 11px 19px;
+      border: 1px solid rgba(57,213,232,.5);
+      border-radius: 8px;
+      color: var(--cyan) !important;
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 750px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 130px 0 90px;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(30,106,220,.19), transparent 45%),
+        radial-gradient(ellipse at 20% 80%, rgba(0,190,220,.09), transparent 40%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 55px 55px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--cyan);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(55px, 9vw, 100px);
+      line-height: .98;
+      letter-spacing: -5px;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 38px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      padding: 15px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button-primary {
+      background: linear-gradient(100deg, #2878ed, #20b9d5);
+      color: white;
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(40,120,237,.25);
+    }
+
+    .button-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .button-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* SEÇÕES */
+
+    section {
+      padding: 110px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-label {
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 5vw, 49px);
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 650px;
+    }
+
+    /* SOBRE */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-visual {
+      min-height: 370px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(57,135,255,.22), transparent 55%),
+        linear-gradient(135deg, #101e35, #0b1424);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual::before,
+    .about-visual::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgba(57,213,232,.2);
+      border-radius: 50%;
+    }
+
+    .about-visual::after {
+      width: 340px;
+      height: 340px;
+    }
+
+    .visual-logo {
+      position: relative;
+      z-index: 1;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 65px;
+      font-weight: 700;
+      letter-spacing: 5px;
+    }
+
+    .visual-logo span {
+      color: var(--cyan);
+    }
+
+    .about-text {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-top: 20px;
+    }
+
+    /* ÁREAS */
+
+    .areas {
+      background: var(--bg2);
+    }
+
+    .section-header {
+      margin-bottom: 50px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      padding: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(57,213,232,.45);
+      background: #14243b;
+    }
+
+    .card-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(57,135,255,.13);
+      color: var(--cyan);
+      font-size: 23px;
+      margin-bottom: 25px;
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* PROJETOS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .project {
+      padding: 32px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: linear-gradient(140deg, #111d30, #0d1626);
+      transition: .3s;
+    }
+
+    .project:hover {
+      border-color: rgba(57,135,255,.5);
+      transform: translateY(-5px);
+    }
+
+    .project-tag {
+      display: inline-block;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .project h3 {
+      font-size: 23px;
+      margin-bottom: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .project p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    /* PARTICIPAÇÃO */
+
+    .join {
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(34,111,230,.2), transparent 60%),
+        var(--bg2);
+      text-align: center;
+    }
+
+    .join .section-description {
+      margin: 0 auto 30px;
+    }
+
+    .join .section-title {
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      background: #070b13;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .footer-logo span {
+      color: var(--cyan);
+    }
+
+    .footer-text {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .social-link {
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ANIMAÇÕES */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 800px) {
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #0b1321;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-button {
+        text-align: center;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        min-height: 680px;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      section {
+        padding: 80px 0;
+      }
+
+      .cards,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+
+      .about-visual {
+        min-height: 280px;
+      }
+
+      .visual-logo {
+        font-size: 48px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVEGAÇÃO -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#inicio" class="logo">LI<span>TEC</span>.</a>
+
+        <button class="menu-button" id="menuButton"
+          aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#pesquisa">Pesquisa</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#contato" class="nav-button">Contato ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content reveal">
+
+          <div class="eyebrow">Grupo de Pesquisa</div>
+
+          <h1>
+            Conhecimento.<br>
+            Ciência.<br>
+            <span>Inovação.</span>
+          </h1>
+
+          <p class="hero-description">
+            Somos o LITEC. Um espaço dedicado à pesquisa, à
+            tecnologia e à construção de novas ideias.
+            Transformamos curiosidade em conhecimento e
+            conhecimento em possibilidades.
+          </p>
+
+          <div class="buttons">
+            <a href="#sobre" class="button button-primary">
+              Conheça o LITEC →
+            </a>
+
+            <a href="https://www.instagram.com/_litec_/?hl=pt-br"
+               target="_blank" rel="noopener noreferrer"
+               class="button button-outline">
+              Instagram ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container">
+        <div class="about-grid">
+
+          <div class="about-visual reveal">
+            <div class="visual-logo">LI<span>TEC</span></div>
+          </div>
+
+          <div class="reveal">
+            <div class="section-label">Quem somos</div>
+
+            <h2 class="section-title">
+              Pesquisa que transforma ideias em possibilidades.
+            </h2>
+
+            <p class="about-text">
+              O LITEC é um grupo de pesquisa dedicado à
+              exploração do conhecimento e ao desenvolvimento
+              de ideias por meio da investigação científica.
+            </p>
+
+            <p class="about-text">
+              Acreditamos na colaboração, na criatividade e
+              no pensamento crítico como ferramentas para
+              compreender desafios e desenvolver soluções.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PESQUISA -->
+    <section class="areas" id="pesquisa">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <div class="section-label">O que fazemos</div>
+          <h2 class="section-title">Explorando novas possibilidades.</h2>
+          <p class="section-description">
+            A pesquisa abre caminhos para novas descobertas.
+            Conheça algumas dimensões que podem orientar
+            nossas atividades.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <article class="card reveal">
+            <div class="card-icon">⌘</div>
+            <h3>Tecnologia</h3>
+            <p>
+              Exploração de ferramentas, sistemas e recursos
+              tecnológicos para compreender e solucionar
+              problemas.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">⌬</div>
+            <h3>Inovação</h3>
+            <p>
+              Desenvolvimento de ideias criativas e
+              experimentação de novas possibilidades.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon">◎</div>
+            <h3>Pesquisa científica</h3>
+            <p>
+              Investigação, análise e produção de conhecimento
+              por meio de métodos científicos.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos">
+      <div class="container">
+
+        <div class="section-header reveal">
+          <div class="section-label">Produção</div>
+          <h2 class="section-title">Projetos e pesquisas.</h2>
+          <p class="section-description">
+            Conhecimento construído na prática.
+            Este espaço será dedicado à divulgação dos
+            projetos e resultados desenvolvidos pelo grupo.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project reveal">
+            <span class="project-tag">Pesquisa</span>
+            <h3>Projetos em desenvolvimento</h3>
+            <p>
+              Espaço destinado à apresentação das pesquisas
+              atualmente desenvolvidas pelos integrantes
+              do LITEC.
+            </p>
+          </article>
+
+          <article class="project reveal">
+            <span class="project-tag">Produção científica</span>
+            <h3>Conhecimento compartilhado</h3>
+            <p>
+              Divulgação de trabalhos, resultados,
+              apresentações e outras produções científicas
+              do grupo.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="join" id="contato">
+      <div class="container reveal">
+
+        <div class="section-label">Conecte-se</div>
+
+        <h2 class="section-title">
+          A curiosidade é o começo de toda descoberta.
+        </h2>
+
+        <p class="section-description">
+          Acompanhe nossas atividades, conheça nossos projetos
+          e fique por dentro das novidades do LITEC.
+        </p>
+
+        <a href="https://www.instagram.com/_litec_/?hl=pt-br"
+           target="_blank" rel="noopener noreferrer"
+           class="button button-primary">
+          Acesse nosso Instagram ↗
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+
+        <div>
+          <div class="footer-logo">LI<span>TEC</span>.</div>
+          <p class="footer-text">
+            Grupo de Pesquisa
+          </p>
+        </div>
+
+        <p class="footer-text">
+          © <span id="year"></span> LITEC. Todos os direitos reservados.
+        </p>
+
+        <a class="social-link"
+           href="https://www.instagram.com/_litec_/?hl=pt-br"
+           target="_blank" rel="noopener noreferrer">
+          Instagram ↗
+        </a>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Ano automático
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Menu para celulares
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Fecha o menu ao clicar em um link
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    // Animações ao rolar a página
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
